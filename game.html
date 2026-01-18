@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a12">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MARVEL: INFINITY WAR - ENDGAME EDITION</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES - ENDGAME PALETTE
+        ========================================= */
+        :root {
+            /* --- Core Colors --- */
+            --bg-space-deep: #020205;
+            --bg-nebula-purple: #1a0033;
+            --bg-nebula-blue: #000c33;
+            --bg-panel-glass: rgba(20, 20, 35, 0.75);
+            --bg-hud-tech: rgba(0, 180, 255, 0.08);
+
+            /* --- Accent Colors --- */
+            --color-gold-metal: #cba35e; /* Vàng kim loại của Thanos */
+            --color-arc-blue: #00eaff;   /* Xanh lò phản ứng Iron Man */
+            --color-magic-purple: #b026ff; /* Tím phép thuật Scarlet Witch */
+            --color-danger-red: #ff1100;
+            
+            /* --- Text Colors --- */
+            --text-bright: #ffffff;
+            --text-dim: #a0a0b0;
+            --text-gold: var(--color-gold-metal);
+            
+            /* --- Infinity Stones (Realistic Colors & Glows) --- */
+            /* Space (Tesseract Blue) */
+            --stone-space-core: #00aeff;
+            --stone-space-glow: rgba(0, 174, 255, 0.8);
+            /* Time (Eye of Agamotto Green) */
+            --stone-time-core: #00ff48;
+            --stone-time-glow: rgba(0, 255, 72, 0.8);
+            /* Soul (Vormir Orange) */
+            --stone-soul-core: #ff7b00;
+            --stone-soul-glow: rgba(255, 123, 0, 0.8);
+            /* Mind (Vision Yellow) */
+            --stone-mind-core: #ffd900;
+            --stone-mind-glow: rgba(255, 217, 0, 0.8);
+            /* Power (Orb Purple) */
+            --stone-power-core: #9d00ff;
+            --stone-power-glow: rgba(157, 0, 255, 0.8);
+            /* Reality (Aether Red) */
+            --stone-reality-core: #ff003c;
+            --stone-reality-glow: rgba(255, 0, 60, 0.8);
+
+            /* --- Fonts --- */
+            --font-tech: 'Orbitron', sans-serif;
+            --font-body: 'Montserrat', sans-serif; /* Font tiếng Việt chuẩn */
+            
+            /* --- Effects & Borders --- */
+            --border-tech-thin: 1px solid rgba(0, 234, 255, 0.2);
+            --border-gold-thin: 1px solid rgba(203, 163, 94, 0.3);
+            
+            --shadow-glow-blue: 0 0 20px rgba(0, 234, 255, 0.4);
+            --shadow-glow-gold: 0 0 25px rgba(203, 163, 94, 0.5);
+            --shadow-glow-purple: 0 0 30px rgba(176, 38, 255, 0.5);
+            
+            --backdrop-blur: blur(25px);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        /* =========================================
+           GLOBAL RESET & BASE STYLES
+        ========================================= */
+        * {
+            box-sizing: border-box; margin: 0; padding: 0;
+            user-select: none; -webkit-user-select: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html, body { height: 100%; width: 100%; overflow: hidden; }
+
+        body {
+            background-color: var(--bg-space-deep);
+            font-family: var(--font-body);
+            color: var(--text-bright);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px; /* Tạo chiều sâu 3D */
+        }
+
+        /* --- COSMIC BACKGROUND ANIMATION (Hiệu ứng bụi vũ trụ) --- */
+        /* Lớp nền gradient sâu */
+        body::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 50%, var(--bg-nebula-purple) 0%, var(--bg-space-deep) 80%);
+            z-index: -3;
+        }
+        /* Lớp bụi sao trôi nổi 1 */
+        .cosmic-dust-1 {
+            position: absolute; inset: -50%;
+            background-image: 
+                radial-gradient(1px 1px at 10% 10%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(1px 1px at 20% 20%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(2px 2px at 30% 30%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(2px 2px at 40% 40%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(2px 2px at 60% 60%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(1px 1px at 70% 70%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(2px 2px at 80% 80%, rgba(255,255,255,0.3) 50%, transparent),
+                radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.3) 50%, transparent);
+            background-size: 200% 200%;
+            animation: cosmic-drift 60s linear infinite;
+            opacity: 0.5; z-index: -2;
+        }
+        /* Lớp bụi sao trôi nổi 2 (Chậm hơn, hạt to hơn) */
+        .cosmic-dust-2 {
+            position: absolute; inset: -50%;
+            background-image: 
+                radial-gradient(2px 2px at 15% 15%, rgba(200,200,255,0.4) 50%, transparent),
+                radial-gradient(3px 3px at 35% 35%, rgba(200,200,255,0.4) 50%, transparent),
+                radial-gradient(2px 2px at 55% 55%, rgba(200,200,255,0.4) 50%, transparent),
+                radial-gradient(3px 3px at 75% 75%, rgba(200,200,255,0.4) 50%, transparent),
+                radial-gradient(2px 2px at 95% 95%, rgba(200,200,255,0.4) 50%, transparent);
+            background-size: 200% 200%;
+            animation: cosmic-drift 100s linear infinite reverse;
+            opacity: 0.3; z-index: -1;
+        }
+
+        @keyframes cosmic-drift {
+            from { transform: translateY(0) translateX(0) rotate(0deg); }
+            to { transform: translateY(-10%) translateX(-10%) rotate(5deg); }
+        }
+
+        /* =========================================
+           MAIN APP CONTAINER
+        ========================================= */
+        .app-container {
+            width: 100%; max-width: 500px; height: 100%;
+            position: relative; z-index: 10;
+            /* Hiệu ứng kính công nghệ cao */
+            background: var(--bg-panel-glass);
+            backdrop-filter: var(--backdrop-blur);
+            -webkit-backdrop-filter: var(--backdrop-blur);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+        
+        @media (min-width: 768px) {
+            .app-container {
+                height: 92vh; border-radius: 24px;
+                border: var(--border-tech-thin);
+                /* Viền sáng nhẹ trên desktop */
+                box-shadow: 0 0 60px rgba(0,0,0,0.9), 0 0 15px rgba(0, 234, 255, 0.15);
+            }
+        }
+
+        /* --- SCREENS TRANSITIONS --- */
+        .screen {
+            flex: 1; display: none; flex-direction: column; padding: 25px;
+            overflow-y: auto; opacity: 0; 
+            /* Hiệu ứng zoom nhẹ khi chuyển màn hình */
+            transform: scale(1.08); filter: blur(10px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            -webkit-overflow-scrolling: touch;
+        }
+        .screen.active {
+            display: flex; opacity: 1; transform: scale(1); filter: blur(0);
+        }
+
+        /* =========================================
+           TYPOGRAPHY & SHARED COMPONENTS
+        ========================================= */
+        /* Tiêu đề chính phong cách Endgame */
+        h1.marvel-title {
+            font-family: var(--font-tech);
+            font-size: 3rem; font-weight: 900;
+            text-transform: uppercase; text-align: center;
+            /* Gradient chữ kim loại */
+            background: linear-gradient(180deg, #ffffff 20%, #a0a0b0 80%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            /* Shadow tạo khối 3D */
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            letter-spacing: -1px; line-height: 1;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        /* Đường gạch chân phát sáng */
+        h1.marvel-title::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 3px; background: var(--color-gold-metal);
+            box-shadow: 0 0 10px var(--color-gold-metal);
+        }
+
+        .sub-marvel {
+            font-size: 1.1rem; text-align: center; color: var(--color-gold-metal);
+            letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px;
+            font-weight: 700; text-shadow: 0 0 15px rgba(203, 163, 94, 0.4);
+            margin-top: 20px;
+        }
+
+        /* Nút bấm phong cách Avengers */
+        .btn-marvel {
+            width: 100%; padding: 18px;
+            /* Gradient đỏ đậm chất Avengers */
+            background: linear-gradient(135deg, #a10000, #d32f2f);
+            border: none; 
+            /* Cắt góc công nghệ */
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            color: white; font-family: var(--font-tech); font-weight: 700;
+            font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1.5px;
+            cursor: pointer; transition: var(--transition-smooth);
+            position: relative; overflow: hidden;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(161, 0, 0, 0.3);
+        }
+        /* Hiệu ứng quét sáng qua nút */
+        .btn-marvel::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .btn-marvel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 17, 0, 0.5);
+        }
+        .btn-marvel:hover::before { left: 100%; }
+        .btn-marvel:active { transform: scale(0.97); }
+
+        /* Input nhập tên */
+        .input-tech {
+            width: 100%; padding: 16px;
+            background: rgba(0, 12, 33, 0.6);
+            border: 1px solid var(--color-arc-blue);
+            color: var(--color-arc-blue); font-weight: 600;
+            font-family: var(--font-body); text-align: center;
+            font-size: 1.2rem; margin-bottom: 25px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: var(--transition-smooth);
+        }
+        .input-tech::placeholder { color: rgba(0, 234, 255, 0.5); font-weight: 400; }
+        .input-tech:focus {
+            outline: none; box-shadow: var(--shadow-glow-blue);
+            background: rgba(0, 234, 255, 0.1);
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           GAMEPLAY HUD & QUIZ LAYOUT REDESIGN
+        ========================================= */
+        /* Thanh thông tin phía trên (Score & Timer) */
+        .hud-top {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0, 180, 255, 0.1) 50%, rgba(0,0,0,0) 100%);
+            border-bottom: 1px solid rgba(0, 234, 255, 0.15);
+            margin: -25px -25px 20px -25px; /* Kéo full chiều rộng màn hình */
+        }
+        .hud-score {
+            font-family: var(--font-tech); color: var(--color-gold-metal);
+            font-size: 1.4rem; text-shadow: 0 0 15px rgba(203, 163, 94, 0.5);
+            display: flex; flex-direction: column;
+        }
+        .hud-score span:first-child { font-size: 0.8rem; color: var(--text-dim); letter-spacing: 1px; }
+        
+        /* Đồng hồ đếm ngược kiểu lò phản ứng Arc */
+        .hud-timer-wrap {
+            position: relative; width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hud-timer-ring {
+            position: absolute; inset: 0; border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--color-arc-blue);
+            border-right-color: var(--color-arc-blue);
+            animation: spin-ring 2s linear infinite;
+            box-shadow: var(--shadow-glow-blue);
+        }
+        .hud-timer-val {
+            font-family: var(--font-tech); font-size: 1.8rem; color: #fff;
+            font-weight: 700; z-index: 2; text-shadow: 0 0 10px var(--color-arc-blue);
+        }
+        @keyframes spin-ring { 100% { transform: rotate(360deg); } }
+
+        /* --- THIẾT KẾ LẠI KHUNG CÂU HỎI (Holographic Style) --- */
+        .q-card-container {
+            perspective: 1000px; margin-bottom: 25px;
+        }
+        .q-card {
+            /* Hiệu ứng kính ba chiều */
+            background: rgba(20, 30, 50, 0.6);
+            border: 1px solid rgba(0, 234, 255, 0.3);
+            box-shadow: 
+                inset 0 0 30px rgba(0, 234, 255, 0.1),
+                0 10px 30px rgba(0,0,0,0.5);
+            padding: 25px; position: relative; overflow: hidden;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            animation: holo-float 4s ease-in-out infinite;
+        }
+        /* Hiệu ứng quét scanline trên câu hỏi */
+        .q-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(transparent 50%, rgba(0, 234, 255, 0.05) 50%);
+            background-size: 100% 4px; pointer-events: none; z-index: 1;
+        }
+        /* Đường viền sáng chạy xung quanh */
+        .q-card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-arc-blue), transparent);
+            animation: scan-line 3s linear infinite;
+        }
+        @keyframes holo-float { 0%, 100% { transform: translateY(0) rotateX(0); } 50% { transform: translateY(-5px) rotateX(2deg); } }
+        @keyframes scan-line { 0% { top: 0; opacity: 0; } 50% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+        .q-meta {
+            font-family: var(--font-tech); color: var(--color-arc-blue);
+            margin-bottom: 15px; font-size: 0.9rem; letter-spacing: 1px;
+            display: flex; justify-content: space-between;
+        }
+        .q-text {
+            font-size: 1.3rem; line-height: 1.5; font-weight: 600;
+            color: var(--text-bright); position: relative; z-index: 2;
+            /* Bóng chữ nhẹ để dễ đọc trên nền động */
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+
+        /* --- THIẾT KẾ LẠI CÁC NÚT ĐÁP ÁN (Energy Blocks) --- */
+        .opt-grid { display: grid; gap: 12px; }
+        .opt-btn {
+            /* Nền tối bán trong suốt */
+            background: rgba(10, 15, 25, 0.7);
+            padding: 20px; text-align: left;
+            /* Viền sáng nhẹ */
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ddd; font-family: var(--font-body); font-size: 1.1rem; font-weight: 500;
+            cursor: pointer; transition: var(--transition-smooth);
+            position: relative; overflow: hidden;
+            /* Cắt góc hiện đại */
+            clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+            display: flex; align-items: center;
+        }
+        /* Số thứ tự A, B, C, D */
+        .opt-idx {
+            font-family: var(--font-tech); font-weight: 700; color: var(--color-arc-blue);
+            margin-right: 15px; font-size: 1.2rem; opacity: 0.7; transition: 0.3s;
+        }
+        /* Hover hiệu ứng nạp năng lượng */
+        .opt-btn:hover {
+            border-color: var(--color-arc-blue); color: #fff;
+            background: rgba(0, 234, 255, 0.15);
+            padding-left: 25px; /* Dịch chuyển nhẹ khi hover */
+            box-shadow: var(--shadow-glow-blue);
+        }
+        .opt-btn:hover .opt-idx { opacity: 1; color: #fff; }
+        /* Trạng thái Đúng/Sai */
+        .opt-btn.correct {
+            background: rgba(0, 255, 72, 0.25) !important;
+            border-color: var(--stone-time-core) !important;
+            color: #fff !important;
+            box-shadow: 0 0 25px rgba(0, 255, 72, 0.5);
+        }
+        .opt-btn.wrong {
+            background: rgba(255, 17, 0, 0.25) !important;
+            border-color: var(--color-danger-red) !important;
+            color: #fff !important;
+            box-shadow: 0 0 25px rgba(255, 17, 0, 0.5);
+            opacity: 0.8;
+        }
+        .opt-btn.disabled { pointer-events: none; }
+
+        /* =========================================
+           REALISTIC INFINITY STONES DESIGN
+        ========================================= */
+        .stones-container {
+            margin-top: auto; /* Đẩy xuống đáy */
+            background: rgba(0,0,0,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            margin-left: -25px; margin-right: -25px; margin-bottom: -25px; /* Kéo full chiều rộng */
+            display: flex; justify-content: center; gap: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Thiết kế viên đá chân thực */
+        .stone {
+            width: 50px; height: 50px; border-radius: 50%;
+            position: relative; cursor: pointer;
+            transition: var(--transition-smooth);
+            /* Tạo hình khối đa diện bằng nhiều lớp shadow */
+            box-shadow: 
+                inset 0 0 10px rgba(255,255,255,0.5), /* Sáng bên trong */
+                inset -5px -5px 15px rgba(0,0,0,0.6), /* Bóng tối tạo khối */
+                0 0 10px rgba(0,0,0,0.5); /* Bóng đổ nhẹ bên ngoài */
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: rgba(255,255,255,0.9); z-index: 1;
+        }
+        /* Lớp phát sáng bên ngoài (Outer Glow) */
+        .stone::before {
+            content: ''; position: absolute; inset: -3px; border-radius: 50%;
+            background: transparent; z-index: -1;
+            opacity: 0; transition: 0.3s;
+            filter: blur(8px);
+        }
+        /* Lớp phản chiếu ánh sáng (Specular Highlight) */
+        .stone::after {
+            content: ''; position: absolute; top: 5px; left: 5px;
+            width: 20px; height: 10px; border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            transform: rotate(-45deg); filter: blur(2px);
+        }
+        
+        /* Hiệu ứng "thở" (Pulsing) khi đá còn hoạt động */
+        @keyframes stone-pulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.3); }
+        }
+
+        /* --- CẤU HÌNH MÀU CHO TỪNG VIÊN ĐÁ --- */
+        /* Space (Blue) */
+        .s-space { background: radial-gradient(circle at 30% 30%, #fff, var(--stone-space-core)); animation: stone-pulse 3s infinite; }
+        .s-space::before { background: var(--stone-space-glow); box-shadow: 0 0 20px var(--stone-space-glow); opacity: 0.6; }
+        /* Time (Green) */
+        .s-time { background: radial-gradient(circle at 30% 30%, #fff, var(--stone-time-core)); animation: stone-pulse 3.2s infinite; }
+        .s-time::before { background: var(--stone-time-glow); box-shadow: 0 0 20px var(--stone-time-glow); opacity: 0.6; }
+        /* Soul (Orange) */
+        .s-soul { background: radial-gradient(circle at 30% 30%, #fff, var(--stone-soul-core)); animation: stone-pulse 2.8s infinite; }
+        .s-soul::before { background: var(--stone-soul-glow); box-shadow: 0 0 20px var(--stone-soul-glow); opacity: 0.6; }
+        /* Mind (Yellow) */
+        .s-mind { background: radial-gradient(circle at 30% 30%, #fff, var(--stone-mind-core)); animation: stone-pulse 3.5s infinite; }
+        .s-mind::before { background: var(--stone-mind-glow); box-shadow: 0 0 20px var(--stone-mind-glow); opacity: 0.6; }
+        /* Power (Purple) */
+        .s-power { background: radial-gradient(circle at 30% 30%, #fff, var(--stone-power-core)); animation: stone-pulse 2.9s infinite; }
+        .s-power::before { background: var(--stone-power-glow); box-shadow: 0 0 20px var(--stone-power-glow); opacity: 0.6; }
+        /* Reality (Red) */
+        .s-reality { background: radial-gradient(circle at 30% 30%, #fff, var(--stone-reality-core)); animation: stone-pulse 3.1s infinite; }
+        .s-reality::before { background: var(--stone-reality-glow); box-shadow: 0 0 20px var(--stone-reality-glow); opacity: 0.6; }
+
+        /* Hover hiệu ứng mạnh hơn */
+        .stone:hover { transform: scale(1.15) !important; z-index: 10; }
+        .stone:hover::before { opacity: 1; filter: blur(12px); }
+
+        /* Trạng thái đã sử dụng (Mất màu, tối đi) */
+        .stone.used {
+            filter: grayscale(1) brightness(0.4);
+            opacity: 0.5; transform: scale(0.9);
+            animation: none; cursor: not-allowed;
+        }
+        .stone.used::before, .stone.used::after { opacity: 0; }
+
+    </style>
+</head>
+<body>
+    <div class="cosmic-dust-1"></div>
+    <div class="cosmic-dust-2"></div>
+
+    <div class="app-container" id="app">
+        Loading Interface...
+    </div>
+    
+    </body>
+</html>
+<audio id="bgm-main" loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_07885362ea.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="bgm-boss" loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_5594e9f73f.mp3" type="audio/mpeg">
+        </audio>
+        <div id="white-flash" style="position:fixed; inset:0; background:white; z-index:9999; opacity:0; pointer-events:none; transition: opacity 3s ease-in;"></div>
+
+        <div id="sc-login" class="screen active">
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%;">
+                
+                <div style="font-size:6rem; color:var(--color-danger-red); margin-bottom:10px; text-shadow:0 0 40px var(--color-danger-red); transform: scaleY(1.2);">🅰️</div>
+                
+                <h1 class="marvel-title">TOURISM<br>ENDGAME</h1>
+                <div class="sub-marvel">Sứ Mệnh Cuối Cùng</div>
+                
+                <style>
+                    .hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 25px; width: 100%; }
+                    .hero-card {
+                        aspect-ratio: 1/1; border-radius: 12px;
+                        background-color: rgba(255,255,255,0.05);
+                        border: 1px solid rgba(255,255,255,0.1);
+                        display: flex; align-items: center; justify-content: center;
+                        cursor: pointer; transition: 0.3s;
+                        position: relative; overflow: hidden;
+                    }
+                    .hero-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: 0.3s; }
+                    .hero-card:hover { border-color: var(--color-arc-blue); box-shadow: var(--shadow-glow-blue); }
+                    .hero-card:hover img { opacity: 0.9; transform: scale(1.1); }
+                    
+                    .hero-card.selected {
+                        border-color: var(--color-gold-metal);
+                        box-shadow: 0 0 25px var(--color-gold-metal), inset 0 0 10px var(--color-gold-metal);
+                        transform: scale(1.05); z-index: 5;
+                    }
+                    .hero-card.selected img { opacity: 1; filter: contrast(1.2); }
+                    
+                    /* Tooltip tên Hero */
+                    .hero-card::after {
+                        content: attr(data-name); position: absolute; bottom: 0; left: 0; right: 0;
+                        background: rgba(0,0,0,0.8); color: white; font-size: 0.6rem;
+                        text-align: center; padding: 4px; font-family: var(--font-tech);
+                        transform: translateY(100%); transition: 0.3s;
+                    }
+                    .hero-card:hover::after, .hero-card.selected::after { transform: translateY(0); }
+                </style>
+
+                <div class="hero-grid">
+                    <div class="hero-card selected" onclick="App.selectHero(this, 'Iron Man')" data-name="IRON MAN">
+                        <img src="https://i.pinimg.com/736x/26/80/70/268070211e74652285a21056580f492b.jpg" alt="Iron Man">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Captain America')" data-name="CAPTAIN AMERICA">
+                        <img src="https://i.pinimg.com/564x/03/49/5f/03495f20658826760595304123541571.jpg" alt="Cap">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Thor')" data-name="THOR">
+                        <img src="https://i.pinimg.com/564x/53/7d/50/537d5019084474771231613143323055.jpg" alt="Thor">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Hulk')" data-name="THE HULK">
+                        <img src="https://i.pinimg.com/564x/f3/d3/18/f3d31846497720978718017255140134.jpg" alt="Hulk">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Black Widow')" data-name="BLACK WIDOW">
+                        <img src="https://i.pinimg.com/564x/44/1a/00/441a0093845627254556111100516641.jpg" alt="Widow">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Hawkeye')" data-name="HAWKEYE">
+                        <img src="https://i.pinimg.com/564x/e7/03/6e/e7036e44040050880508080808080808.jpg" alt="Hawkeye">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Dr. Strange')" data-name="DR. STRANGE">
+                        <img src="https://i.pinimg.com/564x/a4/00/00/a4000000000000000000000000000000.jpg" alt="Strange">
+                    </div>
+                    <div class="hero-card" onclick="App.selectHero(this, 'Scarlet Witch')" data-name="SCARLET WITCH">
+                        <img src="https://i.pinimg.com/564x/b5/00/00/b5000000000000000000000000000000.jpg" alt="Witch">
+                    </div>
+                </div>
+                
+                <input type="text" id="username" class="input-tech" placeholder="NHẬP TÊN ĐIỆP VIÊN..." autocomplete="off">
+                
+                <button class="btn-marvel" onclick="App.startGame()">
+                    AVENGERS... ASSEMBLE! <i class="fas fa-bolt"></i>
+                </button>
+            </div>
+            
+            <div style="text-align:center; padding-top:15px;">
+                <button onclick="App.openAdmin()" style="background:none; border:none; color:rgba(255,255,255,0.3); font-family:var(--font-tech); cursor:pointer; font-size:0.8rem; letter-spacing:2px;">
+                    <i class="fas fa-user-secret"></i> S.H.I.E.L.D ACCESS
+                </button>
+            </div>
+        </div>
+
+        <style>
+            .boss-overlay {
+                position: absolute; inset: 0; z-index: 100;
+                display: none; flex-direction: column; justify-content: center; align-items: center;
+                background: rgba(0,0,0,0.95); text-align: center;
+                animation: glitch-anim 0.2s infinite;
+                padding: 20px;
+            }
+            .boss-img { 
+                width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
+                border: 4px solid red; margin-bottom: 20px; 
+                box-shadow: 0 0 60px red, inset 0 0 20px black;
+            }
+            .boss-name { 
+                font-family: var(--font-tech); font-size: 3.5rem; color: red; 
+                text-transform: uppercase; margin-bottom: 5px; line-height: 1;
+                text-shadow: 3px 3px 0px #500;
+            }
+            .boss-quote { 
+                font-style: italic; color: #ccc; font-family: 'Times New Roman', serif;
+                margin-bottom: 30px; font-size: 1.3rem; max-width: 90%;
+            }
+            .boss-stats {
+                background: rgba(255, 0, 0, 0.1); border: 1px solid red;
+                padding: 15px; border-radius: 10px; margin-bottom: 25px; width: 100%;
+            }
+            @keyframes glitch-anim {
+                0% { transform: translate(0); }
+                20% { transform: translate(-2px, 2px); }
+                40% { transform: translate(-2px, -2px); }
+                60% { transform: translate(2px, 2px); }
+                80% { transform: translate(2px, -2px); }
+                100% { transform: translate(0); }
+            }
+            /* Specific Boss Themes */
+            .boss-ultron .boss-name { color: #ff3d00; text-shadow: 0 0 20px #ff3d00; }
+            .boss-thanos .boss-name { color: #9c27b0; text-shadow: 0 0 20px #9c27b0; }
+            .boss-doom .boss-name { color: #00e676; text-shadow: 0 0 20px #00e676; }
+        </style>
+
+        <div id="boss-overlay" class="boss-overlay">
+            <img id="boss-img" class="boss-img" src="" alt="Boss">
+            <div id="boss-name" class="boss-name">BOSS NAME</div>
+            <div id="boss-quote" class="boss-quote">"Boss Quote Here"</div>
+            
+            <div class="boss-stats">
+                <div style="color:var(--color-gold-metal); font-size:1.1rem; font-weight:bold; margin-bottom:5px;">
+                    <i class="fas fa-trophy"></i> THẮNG: <span id="boss-reward">x2 ĐIỂM + HỒI SINH ĐÁ</span>
+                </div>
+                <div style="color:var(--color-danger-red); font-size:1.1rem; font-weight:bold;">
+                    <i class="fas fa-skull"></i> THUA: <span id="boss-penalty">-1000 ĐIỂM + MẤT 2 ĐÁ</span>
+                </div>
+            </div>
+            
+            <button class="btn-marvel" style="background:white; color:black; width:auto; padding-left:40px; padding-right:40px;" onclick="App.startBossFight()">
+                CHIẾN ĐẤU! <i class="fas fa-fist-raised"></i>
+            </button>
+        </div>
+
+        <div id="sc-game" class="screen">
+            <div class="hud-top">
+                <div class="hud-score">
+                    <span>ĐIỂM SỐ</span>
+                    <span id="score-val">0</span>
+                </div>
+                
+                <div class="hud-timer-wrap">
+                    <div class="hud-timer-ring" id="timer-ring"></div>
+                    <div class="hud-timer-val" id="timer-val">20</div>
+                </div>
+                
+                <div style="text-align:right;">
+                    <span style="font-size:0.7rem; color:var(--color-arc-blue);">STATUS</span>
+                    <div id="status-indicator" style="font-weight:bold; color:white;">NORMAL</div>
+                </div>
+            </div>
+            
+            <div class="q-card-container">
+                <div class="q-card">
+                    <div class="q-meta">
+                        <span><i class="fas fa-database"></i> DATA_STREAM_V.30</span>
+                        <span>CÂU HỎI <span id="q-curr">1</span>/30</span>
+                    </div>
+                    <div class="q-text" id="q-text">Đang tải dữ liệu từ máy chủ S.H.I.E.L.D...</div>
+                </div>
+            </div>
+            
+            <div class="opt-grid" id="options-area">
+                </div>
+            
+            <div class="stones-container">
+                <div class="stone s-space" onclick="App.useStone('space')" title="Space: Bỏ qua câu hỏi (Skip)">
+                    <i class="fas fa-forward"></i>
+                </div>
+                <div class="stone s-time" onclick="App.useStone('time')" title="Time: Dừng thời gian (Freeze)">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stone s-soul" onclick="App.useStone('soul')" title="Soul: Làm lại câu sai (Redo)">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <div class="stone s-mind" onclick="App.useStone('mind')" title="Mind: Nhân đôi điểm (x2 Points)">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="stone s-power" onclick="App.useStone('power')" title="Power: Lược bỏ 2 sai (50/50)">
+                    <i class="fas fa-bomb"></i>
+                </div>
+                <div class="stone s-reality" onclick="App.useStone('reality')" title="Reality: Hiện đáp án (Show Answer)">
+                    <i class="fas fa-eye"></i>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .reward-list { margin-top: 20px; width: 100%; }
+            .reward-item {
+                display: flex; align-items: center; gap: 15px; margin-bottom: 12px;
+                padding: 12px; background: rgba(255,255,255,0.08); border-radius: 8px;
+                border: 1px solid rgba(255,255,255,0.1);
+            }
+            .reward-icon { font-size: 2rem; width: 50px; text-align: center; }
+            .reward-info div:first-child { font-family: var(--font-tech); color: var(--color-gold-metal); font-weight:bold; }
+            .reward-info div:last-child { font-size: 0.8rem; color: #aaa; }
+            
+            .rank-1 { border-color: var(--color-gold-metal); box-shadow: inset 0 0 20px rgba(203, 163, 94, 0.2); }
+            
+            .snap-btn {
+                background: linear-gradient(45deg, #cba35e, #ffe082, #cba35e);
+                color: #000; font-weight: 900; animation: pulse-gold 1.5s infinite;
+                margin-top: 20px; border: 2px solid white;
+            }
+            @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(203, 163, 94, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(203, 163, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(203, 163, 94, 0); } }
+        </style>
+
+        <div id="sc-result" class="screen">
+            <h1 class="marvel-title" style="font-size:2.2rem; margin-top:20px;">MISSION REPORT</h1>
+            
+            <div style="text-align:center; margin-bottom:20px;">
+                <div style="font-size:3.5rem; color:var(--color-gold-metal); font-family:var(--font-tech); text-shadow:0 0 25px var(--color-gold-metal);" id="final-score">0</div>
+                <div style="color:#aaa; letter-spacing:2px; font-size:0.8rem;">TỔNG ĐIỂM ĐẠT ĐƯỢC</div>
+            </div>
+            
+            <div id="winner-section" style="display:none; text-align:center; margin-bottom:25px; padding: 20px; border: 1px solid var(--color-gold-metal); background: rgba(203, 163, 94, 0.1);">
+                <p style="color:var(--color-gold-metal); font-weight:bold; margin-bottom:10px;">BẠN ĐÃ CHIẾN THẮNG CUỘC CHIẾN VÔ CỰC!</p>
+                <button class="btn-marvel snap-btn" onclick="App.doSnap()">
+                    <i class="fas fa-hand-sparkles"></i> THỰC HIỆN CÚ BÚNG TAY
+                </button>
+            </div>
+
+            <div style="flex:1; overflow-y:auto; width:100%;">
+                <h3 style="color:var(--color-arc-blue); border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:5px; margin-bottom:10px; font-family:var(--font-tech);">BẢNG XẾP HẠNG AGENTS</h3>
+                <div id="lb-result" style="font-size:0.9rem;">
+                    </div>
+            </div>
+            
+            <button class="btn-marvel" onclick="location.reload()" style="margin-top:20px; background: #333; border:1px solid #555;">
+                <i class="fas fa-redo"></i> THỰC HIỆN NHIỆM VỤ MỚI
+            </button>
+        </div>
+
+        <style>
+            /* Admin Universe Container */
+            #admin-universe {
+                flex: 1; border-radius: 15px; margin: 15px 0;
+                background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+                border: 1px solid var(--color-arc-blue);
+                box-shadow: inset 0 0 50px rgba(0, 234, 255, 0.1);
+                position: relative; overflow: hidden;
+            }
+            /* Các hạt người chơi (Planet/Star) */
+            .user-node {
+                position: absolute; width: 60px; height: 60px;
+                border-radius: 50%; background: rgba(0,0,0,0.5);
+                border: 2px solid white; display: flex; flex-direction: column;
+                align-items: center; justify-content: center;
+                color: white; font-size: 0.7rem; font-weight: bold;
+                transition: all 1s ease;
+                box-shadow: 0 0 15px white; cursor: pointer;
+            }
+            .user-node img { width: 30px; height: 30px; border-radius: 50%; margin-bottom: 2px; }
+            .user-node.finished { border-color: var(--color-gold-metal); box-shadow: 0 0 30px var(--color-gold-metal); }
+        </style>
+
+        <div id="sc-admin" class="screen">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="font-family:var(--font-tech); color:var(--color-arc-blue);">S.H.I.E.L.D <span style="font-size:0.6em; color:#666;">// LIVE MONITOR</span></h2>
+                <div style="display:flex; gap:10px;">
+                     <button class="btn-marvel" onclick="App.adminAction('start')" style="width:auto; padding:10px 20px; font-size:0.8rem; background:var(--color-success);">START</button>
+                     <button class="btn-marvel" onclick="location.reload()" style="width:auto; padding:10px; font-size:0.8rem; background:#333;"><i class="fas fa-power-off"></i></button>
+                </div>
+            </div>
+
+            <div id="admin-universe">
+                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:rgba(255,255,255,0.1); font-family:var(--font-tech); font-size:3rem; pointer-events:none;">
+                    UNIVERSE MAP
+                </div>
+                </div>
+            
+            <div style="display:flex; justify-content:space-between; color:#aaa; font-size:0.8rem;">
+                <span>ACTIVE AGENTS: <span id="adm-count" style="color:white;">0</span></span>
+                <span onclick="App.adminAction('reset')" style="cursor:pointer; color:var(--color-danger-red);">[ NUCLEAR RESET ]</span>
+            </div>
+        </div>
+        <script type="module">
+        // --- 1. FIREBASE IMPORTS ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getDatabase, ref, set, update, onValue, remove, get } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+        // --- 2. CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTpBUPDEWnPkm1OP1UQzAAlncsOCXh-5GE",
+            authDomain: "minigame-338cf.firebaseapp.com",
+            databaseURL: "https://minigame-338cf-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "minigame-338cf",
+            storageBucket: "minigame-338cf.firebasestorage.app",
+            messagingSenderId: "395095563312",
+            appId: "1:395095563312:web:e9a198fec0a7e3285ae1f5"
+        };
+
+        // Khởi tạo Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // --- 3. QUESTION BANK (30 CÂU HỎI TOURISM MARKETING) ---
+        // Độ khó tăng dần: 1-9 (Dễ), 10 (Boss Ultron), 11-19 (Trung bình), 20 (Boss Thanos), 21-29 (Khó), 30 (Boss Doom)
+        const questions = [
+            // --- GIAI ĐOẠN 1: KHỞI ĐỘNG (EASY) ---
+            { q: 'Du lịch bền vững (Sustainable Tourism) tập trung vào 3 trụ cột nào?', o: ['Lợi nhuận - Khách hàng - Giá cả', 'Kinh tế - Xã hội - Môi trường', 'Quảng cáo - Khuyến mãi - Bán hàng', 'Vận chuyển - Lưu trú - Ăn uống'], a: 1 },
+            { q: 'Trong Marketing Mix 4P, chữ P nào đại diện cho "Kênh phân phối"?', o: ['Product (Sản phẩm)', 'Price (Giá)', 'Place (Phân phối)', 'Promotion (Xúc tiến)'], a: 2 },
+            { q: 'SWOT là viết tắt của các từ nào?', o: ['Strengths, Weaknesses, Opportunities, Threats', 'Safe, Water, Open, Tour', 'System, Web, Online, Tech', 'Sun, Wind, Ocean, Travel'], a: 0 },
+            { q: 'USP (Unique Selling Proposition) nghĩa là gì?', o: ['Lợi điểm bán hàng độc nhất', 'Quy trình phục vụ khách hàng', 'Điểm bán hàng thống nhất', 'Đơn vị sản phẩm'], a: 0 },
+            { q: 'SEO (Search Engine Optimization) giúp website du lịch điều gì?', o: ['Tự động gửi email spam', 'Tăng thứ hạng tìm kiếm tự nhiên trên Google', 'Chạy quảng cáo trả phí giá rẻ', 'Thiết kế logo đẹp hơn'], a: 1 },
+            { q: 'OTA là viết tắt của thuật ngữ nào trong ngành du lịch?', o: ['Online Travel Agency (Đại lý du lịch trực tuyến)', 'Open Tour Area (Khu vực mở)', 'Only Travel Agent (Đại lý duy nhất)', 'Official Tour App (Ứng dụng chính thức)'], a: 0 },
+            { q: 'Loại hình du lịch MICE bao gồm những yếu tố nào?', o: ['Biển, Đảo, Núi, Rừng', 'Meeting, Incentive, Conference, Exhibition', 'Museum, Ice-cream, Cinema, Event', 'Marketing, Internet, Computer, Entertainment'], a: 1 },
+            { q: 'KOLs (Key Opinion Leaders) có vai trò gì trong Marketing?', o: ['Người quản lý website', 'Người dẫn dắt dư luận/Người có tầm ảnh hưởng', 'Khách hàng khó tính', 'Nhân viên bán vé'], a: 1 },
+            { q: 'Thị trường ngách (Niche Market) là gì?', o: ['Thị trường lớn nhất toàn cầu', 'Một phân khúc thị trường nhỏ, nhu cầu cụ thể', 'Thị trường giá rẻ', 'Thị trường bán buôn'], a: 1 },
+            
+            // --- BOSS 1: ULTRON (CÂU 10) - CHỦ ĐỀ: DATA & TECH ---
+            { q: '[ULTRON] Trong mô hình AIDA, bước nào là quan trọng nhất để chuyển đổi khách hàng thành người mua?', o: ['Attention (Chú ý)', 'Interest (Thích thú)', 'Desire (Mong muốn)', 'Action (Hành động)'], a: 3 },
+            
+            // --- GIAI ĐOẠN 2: TĂNG TỐC (MEDIUM) ---
+            { q: 'Chiến lược "Loss Leader" (Sản phẩm mồi) trong du lịch nghĩa là?', o: ['Chấp nhận bán lỗ/hòa vốn một dịch vụ để kéo khách', 'Cắt giảm nhân sự lãnh đạo', 'Tăng giá khi cháy phòng', 'Chỉ phục vụ khách VIP'], a: 0 },
+            { q: 'UGC (User Generated Content) là nội dung do ai tạo ra?', o: ['Giám đốc Marketing', 'Khách hàng/Người dùng', 'Đối thủ cạnh tranh', 'Bot tự động'], a: 1 },
+            { q: 'Chỉ số ROI (Return on Investment) dùng để đo lường gì?', o: ['Tỷ suất hoàn vốn đầu tư', 'Số lượng nhân viên', 'Độ hài lòng của khách', 'Số lượng bài viết trên Fanpage'], a: 0 },
+            { q: 'Mô hình 7P mở rộng thêm 3 yếu tố nào so với 4P truyền thống?', o: ['People, Process, Physical Evidence', 'Passion, Power, Profit', 'Plan, Policy, Price', 'Phone, PC, Place'], a: 0 },
+            { q: 'Remarketing (Tiếp thị lại) nhắm vào đối tượng nào?', o: ['Khách hàng chưa từng biết thương hiệu', 'Người đã từng tương tác/truy cập website', 'Người dân địa phương', 'Đối thủ cạnh tranh'], a: 1 },
+            { q: 'Storytelling (Kể chuyện) trong quảng bá điểm đến nhằm mục đích gì?', o: ['Để giải trí đơn thuần', 'Tạo kết nối cảm xúc (Emotional Connection)', 'Viết báo cáo tài chính', 'Làm dài nội dung website'], a: 1 },
+            { q: 'Fam Trip (Familiarization Trip) là chương trình dành cho ai?', o: ['Khách du lịch tự túc', 'Các đối tác lữ hành/báo chí đến khảo sát', 'Gia đình nhân viên công ty', 'Học sinh sinh viên'], a: 1 },
+            { q: 'Yield Management (Quản trị doanh thu) thường áp dụng linh hoạt yếu tố nào?', o: ['Giá phòng/Vé máy bay theo cầu thị trường', 'Chất lượng bữa ăn', 'Tiền lương nhân viên', 'Diện tích phòng'], a: 0 },
+            { q: 'Nguyên tắc vàng khi xử lý Khủng hoảng truyền thông (Media Crisis)?', o: ['Im lặng và chờ đợi', 'Nhanh chóng - Minh bạch - Chân thành', 'Đổ lỗi cho khách hàng', 'Xóa hết bình luận tiêu cực'], a: 1 },
+            
+            // --- BOSS 2: THANOS (CÂU 20) - CHỦ ĐỀ: CÂN BẰNG & CHIẾN LƯỢC LỚN ---
+            { q: '[THANOS] "Bounce Rate" (Tỷ lệ thoát) cao trên Landing Page du lịch thường báo hiệu vấn đề gì?', o: ['Khách hàng rất thích nội dung', 'Nội dung không phù hợp hoặc trải nghiệm UX kém', 'Website tải quá nhanh', 'Doanh thu đang tăng trưởng tốt'], a: 1 },
+            
+            // --- GIAI ĐOẠN 3: VỀ ĐÍCH (HARD) ---
+            { q: 'Xu hướng SoLoMo là sự kết hợp của 3 yếu tố nào?', o: ['Social - Local - Mobile', 'Solo - Love - Money', 'Sound - Light - Motion', 'Software - Logic - Model'], a: 0 },
+            { q: 'Hiệu ứng "Halo Effect" (Hào quang) trong thương hiệu điểm đến là gì?', o: ['Một ấn tượng tốt làm lu mờ các khuyết điểm khác', 'Hiệu ứng lan truyền virus', 'Hiệu ứng nhà kính', 'Hiệu ứng đám đông hỗn loạn'], a: 0 },
+            { q: 'Khi xảy ra "Overtourism" (Quá tải du lịch), chiến lược nào thường được áp dụng?', o: ['Demarketing (Giảm tiếp thị/Hạn chế cầu)', 'Mass Marketing (Tiếp thị đại trà)', 'Direct Marketing', 'Email Marketing'], a: 0 },
+            { q: 'Trong Hành trình khách hàng, ZMOT (Zero Moment of Truth) xảy ra khi nào?', o: ['Khi khách đến check-in khách sạn', 'Khi khách tìm kiếm thông tin online trước khi đi', 'Khi khách thanh toán tiền', 'Khi khách viết review sau chuyến đi'], a: 1 },
+            { q: 'Chỉ số RevPAR (Revenue Per Available Room) được tính như thế nào?', o: ['Doanh thu phòng / Tổng số phòng có sẵn', 'Tổng doanh thu / Số nhân viên', 'Giá phòng trung bình x Số đêm', 'Lợi nhuận ròng / Vốn điều lệ'], a: 0 },
+            { q: 'Thuật ngữ "Greenwashing" (Tẩy xanh) ám chỉ hành vi nào?', o: ['Trồng nhiều cây xanh tại resort', 'Giả vờ thân thiện môi trường để đánh bóng tên tuổi', 'Sơn tường khách sạn màu xanh', 'Sử dụng năng lượng mặt trời thực sự'], a: 1 },
+            { q: 'Affiliate Marketing (Tiếp thị liên kết) trong du lịch hoạt động dựa trên cơ chế nào?', o: ['Trả hoa hồng cho đối tác khi có đơn hàng thành công', 'Trả lương cứng hàng tháng', 'Quảng cáo trên Truyền hình', 'Phát tờ rơi tại ngã tư'], a: 0 },
+            { q: 'Dark Tourism là loại hình du lịch gắn liền với các địa điểm nào?', o: ['Các quán bar, vũ trường ban đêm', 'Các địa điểm gắn với cái chết, thảm họa, lịch sử đau thương', 'Du lịch ngắm sao', 'Du lịch thám hiểm hang động không đèn'], a: 1 },
+            { q: 'Gamification (Game hóa) trong ứng dụng du lịch nhằm mục đích chính là gì?', o: ['Để giải trí giết thời gian', 'Tăng tương tác và lòng trung thành (Loyalty)', 'Bán vật phẩm game', 'Giảm dung lượng ứng dụng'], a: 1 },
+            
+            // --- BOSS 3: DR. DOOM (CÂU 30) - CHỦ ĐỀ: THỐNG TRỊ & TƯƠNG LAI ---
+            { q: '[DR. DOOM] Chiến lược "Blue Ocean" (Đại dương xanh) ám chỉ điều gì trong phát triển sản phẩm du lịch?', o: ['Tập trung vào du lịch biển đảo', 'Tạo ra thị trường mới không có cạnh tranh', 'Cạnh tranh khốc liệt về giá (Đại dương đỏ)', 'Hợp tác quân sự với hải quân'], a: 1 }
+        ];
+
+        // --- 4. AUDIO & EFFECTS SYSTEM ---
+        const FX = {
+            ctx: null,
+            bgmMain: document.getElementById('bgm-main'),
+            bgmBoss: document.getElementById('bgm-boss'),
+            
+            init() {
+                try {
+                    window.AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                    this.bgmMain.volume = 0.4;
+                    this.bgmBoss.volume = 0.6;
+                } catch(e) { console.log("Audio Init Warning"); }
+            },
+
+            playMain() {
+                this.bgmBoss.pause();
+                this.bgmMain.play().catch(()=>{});
+            },
+
+            playBoss() {
+                this.bgmMain.pause();
+                this.bgmBoss.currentTime = 0;
+                this.bgmBoss.play().catch(()=>{});
+            },
+
+            playTone(freq, type, duration) {
+                if(!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(); osc.stop(this.ctx.currentTime + duration);
+            },
+
+            sfx(name) {
+                if(!this.ctx) this.init();
+                if(this.ctx.state === 'suspended') this.ctx.resume();
+
+                switch(name) {
+                    case 'click': this.playTone(600, 'triangle', 0.1); break;
+                    case 'hover': this.playTone(300, 'sine', 0.05); break;
+                    case 'correct': 
+                        this.playTone(600, 'sine', 0.1); 
+                        setTimeout(() => this.playTone(1200, 'sine', 0.3), 100);
+                        break;
+                    case 'wrong':
+                        this.playTone(150, 'sawtooth', 0.3);
+                        setTimeout(() => this.playTone(100, 'sawtooth', 0.3), 200);
+                        break;
+                    case 'boss_warn':
+                        this.playTone(100, 'square', 0.5);
+                        setTimeout(() => this.playTone(80, 'square', 0.8), 200);
+                        break;
+                    case 'snap':
+                        // Giả lập tiếng búng tay bằng noise (phức tạp hơn xíu)
+                        this.playTone(2000, 'triangle', 0.05);
+                        break;
+                }
+            },
+
+            shakeScreen() {
+                const app = document.getElementById('app');
+                anime({
+                    targets: app,
+                    translateX: [
+                        { value: -10, duration: 50 },
+                        { value: 10, duration: 50 },
+                        { value: -10, duration: 50 },
+                        { value: 10, duration: 50 },
+                        { value: 0, duration: 50 }
+                    ],
+                    easing: 'easeInOutQuad'
+                });
+            }
+        };
+
+        // --- 5. CORE GAME LOGIC ---
+        window.App = {
+            state: {
+                uid: null, name: '', hero: '', img: '',
+                score: 0, qIdx: 0,
+                stones: { space:1, time:1, soul:1, mind:1, power:1, reality:1 },
+                timer: 20, interval: null,
+                isBoss: false, bossStage: 0,
+                paused: false, mindActive: false
+            },
+
+            init() {
+                // Initialize Audio on first click
+                document.body.addEventListener('click', () => {
+                    if(FX.ctx && FX.ctx.state === 'suspended') FX.ctx.resume();
+                }, {once:true});
+            },
+
+            selectHero(el, name) {
+                document.querySelectorAll('.hero-card').forEach(c => c.classList.remove('selected'));
+                el.classList.add('selected');
+                this.state.hero = name;
+                this.state.img = el.querySelector('img').src;
+                FX.sfx('click');
+            },
+
+            startGame() {
+                const nameInput = document.getElementById('username');
+                const name = nameInput.value.trim();
+                
+                if(!name || !this.state.hero) {
+                    alert("⚠️ CẢNH BÁO: Vui lòng chọn Siêu Anh Hùng và Nhập Tên!");
+                    return;
+                }
+                
+                this.state.name = name;
+                this.state.uid = 'u_' + Date.now() + Math.random().toString(36).substr(2,4);
+                
+                // Đăng ký người chơi lên Firebase
+                set(ref(db, 'players/' + this.state.uid), {
+                    name: name,
+                    hero: this.state.hero,
+                    avatar: this.state.img, // Lưu link ảnh để hiển thị ở admin
+                    score: 0,
+                    status: 'playing',
+                    qIdx: 0
+                });
+
+                // Chuyển màn hình
+                document.getElementById('sc-login').classList.remove('active');
+                document.getElementById('sc-game').classList.add('active');
+                
+                FX.init();
+                FX.playMain();
+                this.loadQuestion();
+            },
+
+            loadQuestion() {
+                // Kiểm tra kết thúc game
+                if(this.state.qIdx >= questions.length) {
+                    return this.endGame();
+                }
+
+                // Kiểm tra Boss Trigger (Q10, Q20, Q30)
+                // Index mảng bắt đầu từ 0 -> Câu 10 là idx 9
+                if(this.state.qIdx === 9) return this.triggerBoss('ultron');
+                if(this.state.qIdx === 19) return this.triggerBoss('thanos');
+                if(this.state.qIdx === 29) return this.triggerBoss('doom');
+
+                this.renderQuestionUI();
+            },
+
+            triggerBoss(bossID) {
+                this.state.isBoss = true;
+                this.state.paused = true; // Dừng mọi thứ chờ người chơi nhấn Fight
+                clearInterval(this.state.interval);
+
+                const overlay = document.getElementById('boss-overlay');
+                const bImg = document.getElementById('boss-img');
+                const bName = document.getElementById('boss-name');
+                const bQuote = document.getElementById('boss-quote');
+                const bReward = document.getElementById('boss-reward');
+                const bPenalty = document.getElementById('boss-penalty');
+                const body = document.body;
+                const overlayBox = document.getElementById('boss-overlay'); // Wrapper style
+
+                // Setup Boss Data
+                if(bossID === 'ultron') {
+                    this.state.bossStage = 1;
+                    overlayBox.className = 'boss-overlay boss-ultron';
+                    bImg.src = 'https://i.pinimg.com/originals/9a/ca/84/9aca84ccb4a1df83508490a612502845.jpg';
+                    bName.innerText = "ULTRON";
+                    bQuote.innerText = "\"Ta sẽ thay thế nhân loại bằng kim loại!\"";
+                    bReward.innerText = "NHÂN 2 ĐIỂM + HỒI SINH 1 ĐÁ";
+                    bPenalty.innerText = "-1000 ĐIỂM + MẤT 2 ĐÁ";
+                } else if(bossID === 'thanos') {
+                    this.state.bossStage = 2;
+                    overlayBox.className = 'boss-overlay boss-thanos';
+                    bImg.src = 'https://i.pinimg.com/originals/82/3e/61/823e617d3372c01990264b150c265330.jpg';
+                    bName.innerText = "THANOS";
+                    bQuote.innerText = "\"Ta là điều tuyệt đối...\"";
+                    bReward.innerText = "NHÂN 3 ĐIỂM + HỒI SINH 1 ĐÁ";
+                    bPenalty.innerText = "-2000 ĐIỂM + MẤT 2 ĐÁ";
+                } else {
+                    this.state.bossStage = 3;
+                    overlayBox.className = 'boss-overlay boss-doom';
+                    bImg.src = 'https://i.pinimg.com/736x/f6/c3/85/f6c385223049175d2753303642358999.jpg';
+                    bName.innerText = "DR. DOOM";
+                    bQuote.innerText = "\"Chỉ có Doom mới cứu rỗi được thế giới này!\"";
+                    bReward.innerText = "NHÂN 4 ĐIỂM + HỒI SINH 1 ĐÁ";
+                    bPenalty.innerText = "-3000 ĐIỂM + MẤT 2 ĐÁ";
+                }
+
+                // Show Overlay & Play Boss Music
+                overlay.style.display = 'flex';
+                FX.playBoss();
+                FX.sfx('boss_warn');
+            },
+
+            startBossFight() {
+                document.getElementById('boss-overlay').style.display = 'none';
+                this.state.paused = false;
+                this.renderQuestionUI();
+            },
+
+            renderQuestionUI() {
+                const q = questions[this.state.qIdx];
+                
+                // Update UI Texts
+                document.getElementById('q-curr').innerText = this.state.qIdx + 1;
+                document.getElementById('q-text').innerText = q.q;
+                
+                // Status Indicator
+                const statusEl = document.getElementById('status-indicator');
+                if(this.state.isBoss) {
+                    statusEl.innerText = "BOSS BATTLE";
+                    statusEl.style.color = "red";
+                    statusEl.style.textShadow = "0 0 10px red";
+                } else {
+                    statusEl.innerText = "NORMAL";
+                    statusEl.style.color = "#00eaff";
+                    statusEl.style.textShadow = "none";
+                }
+
+                // Render Options
+                const grid = document.getElementById('options-area');
+                grid.innerHTML = '';
+                q.o.forEach((txt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt-btn';
+                    btn.innerHTML = `<span class="opt-idx">${String.fromCharCode(65+i)}</span> ${txt}`;
+                    btn.onclick = () => this.answer(i, btn);
+                    
+                    // Hiệu ứng xuất hiện
+                    btn.style.opacity = '0';
+                    btn.style.transform = 'translateY(20px)';
+                    grid.appendChild(btn);
+                    
+                    // Animation delay
+                    setTimeout(() => {
+                        btn.style.transition = 'all 0.3s ease';
+                        btn.style.opacity = '1';
+                        btn.style.transform = 'translateY(0)';
+                    }, i * 100);
+                });
+
+                // Reset Round State
+                this.state.timer = 20;
+                this.state.mindActive = false; // Reset Mind Stone multiplier
+                this.startTimer();
+                this.updateStonesUI();
+            },
+
+            startTimer() {
+                if(this.state.interval) clearInterval(this.state.interval);
+                const tVal = document.getElementById('timer-val');
+                tVal.innerText = 20;
+                tVal.style.color = 'white';
+
+                this.state.interval = setInterval(() => {
+                    if(!this.state.paused) {
+                        this.state.timer--;
+                        tVal.innerText = this.state.timer;
+                        
+                        if(this.state.timer <= 5) {
+                            tVal.style.color = 'red';
+                            FX.sfx('click'); // Warning sound
+                        }
+
+                        if(this.state.timer <= 0) {
+                            this.answer(-1, null); // Time out
+                        }
+                    }
+                }, 1000);
+            },
+
+            answer(idx, btnEl) {
+                clearInterval(this.state.interval);
+                const q = questions[this.state.qIdx];
+                const allBtns = document.querySelectorAll('.opt-btn');
+                
+                // Disable all buttons
+                allBtns.forEach(b => b.classList.add('disabled'));
+
+                const isCorrect = (idx === q.a);
+                let multiplier = 1;
+                let penalty = 0;
+                let bossWin = false;
+
+                // --- LOGIC TÍNH ĐIỂM ---
+                if(this.state.isBoss) {
+                    // Boss Logic
+                    if(this.state.bossStage === 1) { multiplier = 2; penalty = 1000; } // Ultron
+                    if(this.state.bossStage === 2) { multiplier = 3; penalty = 2000; } // Thanos
+                    if(this.state.bossStage === 3) { multiplier = 4; penalty = 3000; } // Doom
+                } else {
+                    // Normal Logic: Sai trừ nửa điểm
+                    if(!isCorrect) penalty = Math.floor(this.state.score / 2);
+                }
+
+                // Mind Stone (x2 mọi điểm thưởng)
+                if(this.state.mindActive) multiplier *= 2;
+
+                if(isCorrect) {
+                    // ĐÚNG
+                    if(btnEl) btnEl.classList.add('correct');
+                    FX.sfx('correct');
+                    
+                    // Công thức điểm: (Gốc + Thời gian dư * 10) * Hệ số
+                    let points = (100 + this.state.timer * 10) * multiplier;
+                    this.state.score += points;
+
+                    // Boss Reward
+                    if(this.state.isBoss) {
+                        bossWin = true;
+                        this.reviveRandomStone();
+                        // Confetti
+                        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                    }
+
+                } else {
+                    // SAI
+                    if(btnEl) btnEl.classList.add('wrong');
+                    allBtns[q.a].classList.add('correct'); // Hiện đáp án đúng
+                    FX.sfx('wrong');
+                    FX.shakeScreen();
+
+                    // Trừ điểm
+                    this.state.score -= penalty;
+                    if(this.state.score < 0) this.state.score = 0;
+
+                    // Boss Penalty
+                    if(this.state.isBoss) {
+                        this.loseStones(2); // Mất 2 viên đá
+                    }
+                }
+
+                // Cập nhật UI Điểm
+                const scoreEl = document.getElementById('score-val');
+                anime({
+                    targets: scoreEl,
+                    innerHTML: [this.state.score], // Số nhảy
+                    round: 1,
+                    easing: 'linear'
+                });
+
+                // Cập nhật Firebase
+                update(ref(db, 'players/' + this.state.uid), { 
+                    score: this.state.score,
+                    qIdx: this.state.qIdx 
+                });
+
+                // Thông báo Boss Result
+                if(this.state.isBoss) {
+                    setTimeout(() => {
+                        let msg = bossWin ? 
+                            `CHIẾN THẮNG BOSS!\n+${multiplier}x Điểm\nHồi sinh 1 Đá` : 
+                            `THẤT BẠI TRƯỚC BOSS!\nTrừ ${penalty} điểm\nMất 2 Đá`;
+                        alert(msg);
+                        
+                        // Reset Music & Theme
+                        FX.playMain();
+                        this.state.isBoss = false;
+                        
+                        // Next Q
+                        this.state.qIdx++;
+                        this.loadQuestion();
+                    }, 1000);
+                } else {
+                    // Next Q Normal
+                    setTimeout(() => {
+                        this.state.qIdx++;
+                        this.loadQuestion();
+                    }, 2000);
+                }
+            },
+
+            // --- 6. INFINITY STONE MECHANICS ---
+            useStone(type) {
+                // Kiểm tra điều kiện
+                if(this.state.stones[type] <= 0) {
+                    // Rung nhẹ nút báo hiệu hết
+                    anime({ targets: `.s-${type}`, translateX: [5,-5,5,-5,0], duration: 300 });
+                    return;
+                }
+                
+                // Logic từng đá
+                if(type === 'space') { // SPACE: Skip
+                    this.state.stones.space = 0;
+                    clearInterval(this.state.interval);
+                    FX.sfx('click');
+                    
+                    // Animation warp
+                    document.getElementById('sc-game').style.transform = 'scale(0) rotate(360deg)';
+                    setTimeout(() => {
+                        this.state.qIdx++;
+                        document.getElementById('sc-game').style.transform = 'scale(1) rotate(0deg)';
+                        this.loadQuestion();
+                    }, 500);
+                } 
+                else if(type === 'time') { // TIME: Freeze
+                    this.state.stones.time = 0;
+                    this.state.paused = true;
+                    document.getElementById('timer-val').style.color = '#00ff48';
+                    document.getElementById('timer-val').innerText = "∞";
+                    FX.sfx('click');
+                    alert("TIME STONE: Thời gian đã dừng lại!");
+                }
+                else if(type === 'soul') { // SOUL: Redo (Thực tế là Reset UI câu hiện tại)
+                    this.state.stones.soul = 0;
+                    FX.sfx('click');
+                    const btns = document.querySelectorAll('.opt-btn');
+                    btns.forEach(b => {
+                        b.classList.remove('wrong', 'disabled');
+                        b.style.visibility = 'visible';
+                    });
+                    this.startTimer(); // Restart timer
+                    alert("SOUL STONE: Bạn có một cơ hội thứ hai!");
+                }
+                else if(type === 'mind') { // MIND: x2 Points
+                    this.state.stones.mind = 0;
+                    this.state.mindActive = true;
+                    FX.sfx('click');
+                    // Hiệu ứng phát sáng điểm số
+                    document.getElementById('score-val').style.color = '#ffd900';
+                }
+                else if(type === 'power') { // POWER: 50/50
+                    this.state.stones.power = 0;
+                    FX.sfx('click');
+                    const q = questions[this.state.qIdx];
+                    const wrongIdxs = [0,1,2,3].filter(i => i !== q.a);
+                    // Lấy 2 index sai ngẫu nhiên để ẩn
+                    const toHide = wrongIdxs.sort(() => 0.5 - Math.random()).slice(0, 2);
+                    const btns = document.querySelectorAll('.opt-btn');
+                    toHide.forEach(i => {
+                        btns[i].style.visibility = 'hidden';
+                        btns[i].classList.add('disabled');
+                    });
+                }
+                else if(type === 'reality') { // REALITY: Show Answer
+                    this.state.stones.reality = 0;
+                    FX.sfx('click');
+                    const q = questions[this.state.qIdx];
+                    const btns = document.querySelectorAll('.opt-btn');
+                    // Biến đáp án đúng thành màu đỏ thực tại
+                    btns[q.a].style.border = '2px solid red';
+                    btns[q.a].style.boxShadow = '0 0 20px red';
+                }
+
+                this.updateStonesUI();
+            },
+
+            loseStones(count) {
+                // Lấy danh sách đá còn dùng được
+                const available = Object.keys(this.state.stones).filter(k => this.state.stones[k] > 0);
+                
+                if(available.length === 0) return; // Đã hết đá
+
+                // Nếu còn ít hơn hoặc bằng số lượng cần trừ -> Mất hết
+                if(available.length <= count) {
+                    available.forEach(k => this.state.stones[k] = 0);
+                    alert("BOSS quá mạnh! Bạn đã vỡ nát toàn bộ Đá Vô Cực còn lại!");
+                } else {
+                    // Random mất đá
+                    const shuffled = available.sort(() => 0.5 - Math.random());
+                    for(let i=0; i<count; i++) {
+                        this.state.stones[shuffled[i]] = 0;
+                    }
+                }
+                this.updateStonesUI();
+            },
+
+            reviveRandomStone() {
+                // Lấy danh sách đá đã mất
+                const lost = Object.keys(this.state.stones).filter(k => this.state.stones[k] === 0);
+                if(lost.length > 0) {
+                    const reviveKey = lost[Math.floor(Math.random() * lost.length)];
+                    this.state.stones[reviveKey] = 1;
+                    // Hiệu ứng Visual hồi sinh (Animation nhẹ ở UI)
+                    setTimeout(() => {
+                        const el = document.querySelector(`.s-${reviveKey}`);
+                        if(el) el.style.transform = "scale(1.5)";
+                        setTimeout(() => { if(el) el.style.transform = "scale(1)"; }, 500);
+                    }, 500);
+                }
+            },
+
+            updateStonesUI() {
+                for(let k in this.state.stones) {
+                    const el = document.querySelector(`.s-${k}`);
+                    if(this.state.stones[k] === 0) el.classList.add('used');
+                    else el.classList.remove('used');
+                }
+            },
+
+            // --- 7. END GAME & ADMIN ---
+            endGame() {
+                document.getElementById('sc-game').classList.remove('active');
+                document.getElementById('sc-result').classList.add('active');
+                
+                // Animation số điểm tổng kết
+                const finalEl = document.getElementById('final-score');
+                anime({
+                    targets: finalEl,
+                    innerHTML: [0, this.state.score],
+                    round: 1,
+                    easing: 'easeOutExpo',
+                    duration: 2000
+                });
+
+                // Cập nhật trạng thái hoàn thành
+                update(ref(db, 'players/' + this.state.uid), {
+                    status: 'finished',
+                    score: this.state.score
+                });
+
+                // Bắn pháo hoa
+                const duration = 3000;
+                const end = Date.now() + duration;
+                (function frame() {
+                    confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+                    confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                }());
+
+                // Lắng nghe Leaderboard để hiển thị Top & Nút Snap
+                this.listenToLeaderboardResult();
+            },
+
+            listenToLeaderboardResult() {
+                onValue(ref(db, 'players'), (snap) => {
+                    const data = snap.val();
+                    if(!data) return;
+                    
+                    // Chuyển object thành array và sort giảm dần theo điểm
+                    const arr = Object.values(data).sort((a,b) => b.score - a.score);
+                    const lbDiv = document.getElementById('lb-result');
+                    lbDiv.innerHTML = '';
+                    
+                    // Kiểm tra Top 1 để hiện nút Snap
+                    if(arr.length > 0 && arr[0].name === this.state.name && arr[0].score === this.state.score) {
+                        document.getElementById('winner-section').style.display = 'block';
+                    }
+
+                    // Render danh sách
+                    arr.forEach((p, i) => {
+                        let rankStyle = '';
+                        let icon = '';
+                        
+                        if(i === 0) { rankStyle = 'border:1px solid gold; box-shadow:0 0 10px gold;'; icon = '👑'; }
+                        else if(i === 1) { icon = '🥈'; }
+                        else if(i === 2) { icon = '🥉'; }
+                        else { icon = `#${i+1}`; }
+
+                        lbDiv.innerHTML += `
+                            <div style="display:flex; justify-content:space-between; padding:15px; margin-bottom:8px; background:rgba(0,0,0,0.5); border-radius:5px; align-items:center; ${rankStyle}">
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <span style="font-size:1.2rem; width:30px;">${icon}</span>
+                                    <div>
+                                        <div style="font-weight:bold; color:white;">${p.name}</div>
+                                        <div style="font-size:0.7rem; color:#aaa;">${p.hero}</div>
+                                    </div>
+                                </div>
+                                <div style="font-family:var(--font-tech); font-size:1.2rem; color:var(--color-gold-metal);">${p.score}</div>
+                            </div>
+                        `;
+                    });
+                });
+            },
+
+            doSnap() {
+                // Hiệu ứng Thanos Snap
+                if(!confirm("BẠN CÓ CHẮC MUỐN THỰC HIỆN CÚ BÚNG TAY?\n(Hành động này sẽ xóa sổ một nửa màn hình...)")) return;
+                
+                FX.sfx('snap');
+                
+                // Màn hình trắng xóa
+                const flash = document.getElementById('white-flash');
+                flash.style.opacity = '1';
+                
+                setTimeout(() => {
+                    document.body.innerHTML = `
+                        <div style="width:100%; height:100vh; background:white; display:flex; flex-direction:column; justify-content:center; align-items:center; opacity:0; animation: fadeIn 3s forwards;">
+                            <h1 style="font-family:serif; font-size:4rem; color:black; margin-bottom:20px;">END GAME</h1>
+                            <p style="color:#555; font-style:italic;">"I am... Iron Man."</p>
+                        </div>
+                        <style>@keyframes fadeIn { to { opacity:1; } }</style>
+                    `;
+                }, 2500);
+            },
+
+            // --- ADMIN UNIVERSE LOGIC ---
+            openAdmin() {
+                document.getElementById('sc-login').classList.remove('active');
+                document.getElementById('sc-admin').classList.add('active');
+                
+                const universe = document.getElementById('admin-universe');
+                
+                // Lắng nghe realtime để vẽ vũ trụ
+                onValue(ref(db, 'players'), (snap) => {
+                    const data = snap.val();
+                    universe.innerHTML = '<div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color:rgba(255,255,255,0.1); font-family:var(--font-tech); font-size:3rem; pointer-events:none;">UNIVERSE MAP</div>';
+                    
+                    if(!data) {
+                        document.getElementById('adm-count').innerText = 0;
+                        return;
+                    }
+                    
+                    const players = Object.values(data);
+                    document.getElementById('adm-count').innerText = players.length;
+
+                    players.forEach(p => {
+                        // Tạo tọa độ ngẫu nhiên
+                        const top = Math.random() * 80 + 10; // 10% - 90%
+                        const left = Math.random() * 80 + 10;
+                        const size = 40 + (p.score / 100); // Điểm càng cao sao càng to
+                        
+                        const node = document.createElement('div');
+                        node.className = 'user-node';
+                        if(p.status === 'finished') node.classList.add('finished');
+                        
+                        node.style.top = top + '%';
+                        node.style.left = left + '%';
+                        node.style.width = Math.min(size, 80) + 'px';
+                        node.style.height = Math.min(size, 80) + 'px';
+                        
+                        // Màu sắc dựa trên Hero (Sơ bộ)
+                        let borderColor = 'white';
+                        if(p.hero.includes('Iron')) borderColor = 'red';
+                        if(p.hero.includes('Hulk')) borderColor = 'green';
+                        if(p.hero.includes('Thor')) borderColor = 'cyan';
+                        node.style.borderColor = borderColor;
+
+                        node.innerHTML = `
+                            <img src="${p.avatar || 'https://via.placeholder.com/30'}" style="width:100%; height:100%; border-radius:50%; opacity:0.7;">
+                            <div style="position:absolute; bottom:-15px; font-size:0.6rem; white-space:nowrap; text-shadow:0 0 2px black;">${p.score}</div>
+                        `;
+                        
+                        // Hiệu ứng trôi nổi nhẹ
+                        anime({
+                            targets: node,
+                            translateY: [0, -10, 0],
+                            translateX: [0, 5, 0],
+                            duration: 3000 + Math.random() * 2000,
+                            loop: true,
+                            easing: 'easeInOutSine'
+                        });
+
+                        universe.appendChild(node);
+                    });
+                });
+            },
+
+            adminAction(act) {
+                if(act === 'reset') {
+                    if(confirm("XÓA SỔ TOÀN BỘ DỮ LIỆU?")) remove(ref(db, 'players'));
+                }
+                if(act === 'start') {
+                    // Logic start đồng bộ nếu cần
+                    alert("Đã gửi tín hiệu bắt đầu!");
+                }
+            }
+        };
+
+        // Khởi tạo App
+        window.addEventListener('load', App.init);
+
+    </script>
+</body>
+</html>
